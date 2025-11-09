@@ -1,0 +1,1758 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Estrategias para mejorar la seguridad en Naucalpan</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta
+    name="description"
+    content="Proyecto comunitario para mejorar la seguridad en Naucalpan de Juárez, Edo. Mex., mediante talleres de prevención, recuperación de espacios públicos y organización vecinal."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg: #020617;
+      --bg-alt: #02091f;
+      --card-bg: rgba(15, 23, 42, 0.9);
+      --card-border: rgba(148, 163, 184, 0.2);
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.15);
+      --accent-strong: #22c55e;
+      --danger: #f97316;
+      --text-main: #e5e7eb;
+      --text-muted: #9ca3af;
+      --text-soft: #6b7280;
+      --shadow-soft: 0 18px 40px rgba(15, 23, 42, 0.85);
+      --radius-lg: 22px;
+      --radius-xl: 30px;
+      --radius-pill: 999px;
+      --transition-fast: 180ms ease-out;
+      --transition-med: 240ms ease-out;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont,
+        "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top left, #0b1120, #000),
+        radial-gradient(circle at bottom right, #1e293b, #020617);
+      color: var(--text-main);
+      min-height: 100vh;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 10% 0%, rgba(56, 189, 248, 0.12), transparent 60%),
+        radial-gradient(circle at 90% 100%, rgba(34, 197, 94, 0.14), transparent 65%);
+      mix-blend-mode: screen;
+      opacity: 0.8;
+      z-index: -1;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* Top nav */
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(26px);
+      background: linear-gradient(
+        to bottom,
+        rgba(15, 23, 42, 0.96),
+        rgba(15, 23, 42, 0.85),
+        transparent
+      );
+      border-bottom: 1px solid rgba(148, 163, 184, 0.3);
+    }
+
+    .top-nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.7rem 1.5rem;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      text-decoration: none;
+      color: var(--text-main);
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 40%;
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      background:
+        conic-gradient(from 210deg, #0ea5e9, #22c55e, #6366f1, #0ea5e9);
+      padding: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 20px rgba(56, 189, 248, 0.4);
+    }
+
+    .brand-mark-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: inherit;
+      background: radial-gradient(circle at 30% 20%, #0f172a, #020617);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #e0f2fe;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .brand-sub {
+      font-size: 0.7rem;
+      color: var(--text-soft);
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-size: 0.82rem;
+      color: var(--text-soft);
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      transition: background var(--transition-fast),
+        border-color var(--transition-fast), color var(--transition-fast),
+        transform var(--transition-fast);
+      backdrop-filter: blur(14px);
+    }
+
+    .nav-links a:hover {
+      background: rgba(15, 23, 42, 0.9);
+      border-color: rgba(148, 163, 184, 0.6);
+      color: var(--text-main);
+      transform: translateY(-1px);
+    }
+
+    .nav-links a.primary-link {
+      border-color: rgba(56, 189, 248, 0.6);
+      background: linear-gradient(
+        135deg,
+        rgba(56, 189, 248, 0.26),
+        rgba(37, 99, 235, 0.5)
+      );
+      color: #ecfeff;
+      box-shadow: 0 0 20px rgba(56, 189, 248, 0.4);
+    }
+
+    .nav-links a.primary-link:hover {
+      border-color: rgba(56, 189, 248, 0.9);
+      background: linear-gradient(
+        135deg,
+        rgba(59, 130, 246, 0.6),
+        rgba(56, 189, 248, 0.5)
+      );
+      transform: translateY(-1px) scale(1.01);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 4.5rem 0 3.5rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.2rem 0.75rem;
+      border-radius: 999px;
+      border: 1px solid rgba(56, 189, 248, 0.6);
+      background: radial-gradient(circle at 0% 0%, rgba(56, 189, 248, 0.35), transparent 55%);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: #e0f2fe;
+      margin-bottom: 0.9rem;
+    }
+
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #22c55e;
+      box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7);
+      animation: pulse 1.9s infinite;
+    }
+
+    @keyframes pulse {
+      0% {
+        box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.75);
+      }
+      70% {
+        box-shadow: 0 0 0 14px rgba(34, 197, 94, 0);
+      }
+      100% {
+        box-shadow: 0 0 0 0 rgba(34, 197, 94, 0);
+      }
+    }
+
+    .hero-title {
+      font-size: clamp(2.4rem, 4vw, 3rem);
+      line-height: 1.08;
+      margin: 0 0 0.8rem;
+      letter-spacing: -0.03em;
+    }
+
+    .highlight {
+      background: linear-gradient(120deg, #38bdf8, #22c55e);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-subtitle {
+      font-size: 0.98rem;
+      max-width: 33rem;
+      color: var(--text-muted);
+      margin-bottom: 1.4rem;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 1.6rem;
+    }
+
+    .hero-badge {
+      font-size: 0.75rem;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      background: rgba(15, 23, 42, 0.85);
+      color: var(--text-soft);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      align-items: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.65rem 1.4rem;
+      border-radius: var(--radius-pill);
+      font-size: 0.9rem;
+      font-weight: 500;
+      border: 1px solid transparent;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background var(--transition-med),
+        border-color var(--transition-med), transform var(--transition-med),
+        box-shadow var(--transition-med);
+      backdrop-filter: blur(12px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(
+        135deg,
+        rgba(56, 189, 248, 0.9),
+        rgba(37, 99, 235, 0.95)
+      );
+      border-color: rgba(56, 189, 248, 0.8);
+      color: #ecfeff;
+      box-shadow: 0 18px 40px rgba(37, 99, 235, 0.55);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 22px 50px rgba(37, 99, 235, 0.75);
+    }
+
+    .btn-ghost {
+      background: rgba(15, 23, 42, 0.85);
+      border-color: rgba(148, 163, 184, 0.6);
+      color: var(--text-main);
+    }
+
+    .btn-ghost:hover {
+      background: rgba(15, 23, 42, 0.95);
+      transform: translateY(-1px);
+    }
+
+    .btn-icon {
+      font-size: 1.05rem;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.4rem;
+      font-size: 0.8rem;
+      color: var(--text-soft);
+    }
+
+    .hero-meta-item span {
+      display: block;
+    }
+
+    .hero-meta-label {
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      font-size: 0.65rem;
+      color: var(--text-soft);
+      margin-bottom: 0.1rem;
+    }
+
+    .hero-meta-value {
+      font-weight: 500;
+      color: var(--text-main);
+    }
+
+    /* Hero visual */
+    .hero-visual {
+      position: relative;
+    }
+
+    .viz-card {
+      position: relative;
+      border-radius: var(--radius-xl);
+      background: radial-gradient(circle at top, #020617, #020617);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      box-shadow: var(--shadow-soft);
+      padding: 1.6rem 1.4rem 1.3rem;
+      overflow: hidden;
+    }
+
+    .viz-card::before {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      background:
+        radial-gradient(circle at 0% 0%, rgba(56, 189, 248, 0.18), transparent 55%),
+        radial-gradient(circle at 100% 0%, rgba(59, 130, 246, 0.25), transparent 55%),
+        radial-gradient(circle at 50% 100%, rgba(34, 197, 94, 0.2), transparent 55%);
+      opacity: 0.8;
+      z-index: -1;
+    }
+
+    .viz-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+      font-size: 0.8rem;
+    }
+
+    .viz-title {
+      font-weight: 500;
+      font-size: 0.82rem;
+    }
+
+    .viz-pills {
+      display: flex;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      font-size: 0.65rem;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      background: rgba(15, 23, 42, 0.9);
+      color: var(--text-soft);
+    }
+
+    .pill-strong {
+      border-color: rgba(56, 189, 248, 0.7);
+      color: #e0f2fe;
+    }
+
+    .viz-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: 1.1rem;
+      align-items: flex-start;
+    }
+
+    .mini-chart {
+      position: relative;
+      height: 150px;
+      border-radius: 18px;
+      background: linear-gradient(145deg, rgba(15, 23, 42, 0.95), rgba(15, 23, 42, 0.9));
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      padding: 0.9rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+
+    .chart-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 0.35rem;
+      height: 80px;
+      margin-bottom: 0.4rem;
+    }
+
+    .bar {
+      flex: 1;
+      border-radius: 999px 999px 0 0;
+      background: linear-gradient(to top, rgba(56, 189, 248, 0.9), rgba(59, 130, 246, 0.2));
+      box-shadow: 0 0 20px rgba(56, 189, 248, 0.5);
+      transform-origin: bottom;
+      transform: scaleY(0.2);
+      animation: barGrow 1.4s ease-out forwards;
+    }
+
+    .bar:nth-child(2) {
+      animation-delay: 0.08s;
+    }
+
+    .bar:nth-child(3) {
+      animation-delay: 0.16s;
+    }
+
+    .bar:nth-child(4) {
+      animation-delay: 0.24s;
+    }
+
+    @keyframes barGrow {
+      to {
+        transform: scaleY(1);
+      }
+    }
+
+    .chart-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.63rem;
+      color: var(--text-soft);
+    }
+
+    .mini-metrics {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.6rem;
+      font-size: 0.75rem;
+    }
+
+    .mini-metric {
+      padding: 0.55rem 0.65rem;
+      border-radius: 14px;
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px solid rgba(148, 163, 184, 0.4);
+    }
+
+    .mini-metric-label {
+      font-size: 0.6rem;
+      color: var(--text-soft);
+      margin-bottom: 0.1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    .mini-metric-value {
+      font-weight: 500;
+    }
+
+    .mini-metric-value strong {
+      font-size: 0.9rem;
+    }
+
+    .viz-right {
+      display: grid;
+      grid-template-rows: auto auto;
+      gap: 0.8rem;
+    }
+
+    .status-card {
+      padding: 0.7rem 0.8rem;
+      border-radius: 16px;
+      background: rgba(15, 23, 42, 0.94);
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      font-size: 0.8rem;
+    }
+
+    .status-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.35rem;
+    }
+
+    .status-title {
+      font-weight: 500;
+      font-size: 0.78rem;
+    }
+
+    .status-tag {
+      font-size: 0.65rem;
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+      border: 1px solid rgba(22, 163, 74, 0.8);
+      color: #bbf7d0;
+      background: rgba(22, 163, 74, 0.16);
+    }
+
+    .status-tag.bad {
+      border-color: rgba(249, 115, 22, 0.9);
+      color: #fed7aa;
+      background: rgba(249, 115, 22, 0.13);
+    }
+
+    .status-body {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.7rem;
+      color: var(--text-soft);
+    }
+
+    .status-body ul {
+      margin: 0;
+      padding-left: 1.1rem;
+      list-style: disc;
+    }
+
+    .status-body li {
+      margin-bottom: 0.16rem;
+    }
+
+    .status-badge-col {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+      font-size: 0.7rem;
+      align-items: flex-end;
+    }
+
+    .status-badge {
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.55);
+      background: rgba(15, 23, 42, 0.9);
+      color: var(--text-soft);
+    }
+
+    /* Sections */
+    section {
+      padding: 3.2rem 0 3.4rem;
+    }
+
+    .section-header {
+      margin-bottom: 1.6rem;
+    }
+
+    .section-kicker {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--text-soft);
+      margin-bottom: 0.35rem;
+    }
+
+    .section-title {
+      font-size: 1.6rem;
+      margin: 0 0 0.4rem;
+      letter-spacing: -0.02em;
+    }
+
+    .section-subtitle {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      max-width: 34rem;
+    }
+
+    /* Objectives */
+    .objectives-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1.1fr);
+      gap: 1.7rem;
+      align-items: flex-start;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--card-border);
+      padding: 1.25rem 1.3rem;
+      box-shadow: 0 15px 32px rgba(15, 23, 42, 0.7);
+    }
+
+    .card strong {
+      font-weight: 600;
+    }
+
+    .card-title {
+      font-size: 1rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .objective-main {
+      font-size: 0.95rem;
+      color: var(--text-main);
+      margin-bottom: 0.7rem;
+    }
+
+    .objective-tagline {
+      font-size: 0.8rem;
+      color: var(--text-soft);
+    }
+
+    .objectives-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.9rem;
+    }
+
+    .objective-item {
+      background: rgba(15, 23, 42, 0.95);
+      border-radius: 18px;
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      padding: 0.8rem 0.9rem 0.9rem;
+      font-size: 0.84rem;
+    }
+
+    .objective-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--text-soft);
+      margin-bottom: 0.2rem;
+    }
+
+    .objective-heading {
+      font-weight: 500;
+      margin-bottom: 0.35rem;
+    }
+
+    .objective-item ul {
+      margin: 0.1rem 0 0;
+      padding-left: 1.1rem;
+      color: var(--text-muted);
+    }
+
+    .objective-item li {
+      margin-bottom: 0.12rem;
+    }
+
+    /* Metrics */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1.2fr;
+      gap: 1.7rem;
+    }
+
+    .metric-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 0.9rem;
+    }
+
+    .metric-card {
+      position: relative;
+      padding: 0.9rem 1rem 1rem;
+      border-radius: 18px;
+      background: rgba(15, 23, 42, 0.96);
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      overflow: hidden;
+    }
+
+    .metric-card::before {
+      content: "";
+      position: absolute;
+      inset: -60%;
+      background: radial-gradient(circle at 0% 0%, rgba(56, 189, 248, 0.2), transparent 60%);
+      opacity: 0.5;
+      z-index: -1;
+    }
+
+    .metric-label {
+      font-size: 0.75rem;
+      color: var(--text-soft);
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      margin-bottom: 0.25rem;
+    }
+
+    .metric-number {
+      font-size: 1.6rem;
+      font-weight: 600;
+      line-height: 1.1;
+      margin-bottom: 0.1rem;
+    }
+
+    .metric-unit {
+      font-size: 0.78rem;
+      color: var(--text-soft);
+    }
+
+    .metric-extra {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 0.25rem;
+    }
+
+    .budget-card {
+      padding: 1rem 1.1rem 1rem;
+      border-radius: 20px;
+      background: linear-gradient(145deg, #020617, #020617);
+      border: 1px solid rgba(56, 189, 248, 0.55);
+      box-shadow: 0 18px 40px rgba(8, 47, 73, 0.9);
+      font-size: 0.85rem;
+    }
+
+    .budget-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.6rem;
+    }
+
+    .budget-title {
+      font-weight: 500;
+      font-size: 0.92rem;
+    }
+
+    .budget-tag {
+      font-size: 0.7rem;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      background: rgba(22, 163, 74, 0.15);
+      color: #bbf7d0;
+      border: 1px solid rgba(22, 163, 74, 0.8);
+    }
+
+    .budget-total {
+      font-size: 1.45rem;
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+    }
+
+    .budget-note {
+      font-size: 0.8rem;
+      color: var(--text-soft);
+      margin-bottom: 0.6rem;
+    }
+
+    .budget-breakdown {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.45rem 0.8rem;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .budget-item-label {
+      color: var(--text-soft);
+    }
+
+    .budget-item-value {
+      text-align: right;
+      font-weight: 500;
+      color: var(--text-main);
+    }
+
+    /* Plan de acción */
+    .plan-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+    }
+
+    .phase-card {
+      padding: 1rem 1.05rem;
+      border-radius: 20px;
+      background: rgba(15, 23, 42, 0.97);
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      font-size: 0.85rem;
+    }
+
+    .phase-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 0.25rem;
+    }
+
+    .phase-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--text-soft);
+    }
+
+    .phase-title {
+      font-size: 0.98rem;
+      font-weight: 500;
+    }
+
+    .phase-timeline {
+      font-size: 0.75rem;
+      color: var(--text-soft);
+      margin-bottom: 0.3rem;
+    }
+
+    .phase-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.2rem;
+      font-size: 0.7rem;
+      padding: 0.17rem 0.55rem;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      color: var(--text-soft);
+    }
+
+    .phase-chip-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: #22c55e;
+    }
+
+    .phase-list {
+      margin: 0.5rem 0 0;
+      padding-left: 1.1rem;
+      color: var(--text-muted);
+    }
+
+    .phase-list li {
+      margin-bottom: 0.16rem;
+    }
+
+    /* Timeline */
+    .timeline {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      position: relative;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 10px;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom, rgba(148, 163, 184, 0.7), transparent);
+    }
+
+    .timeline-item {
+      position: relative;
+      padding-left: 2.4rem;
+      padding-bottom: 1.6rem;
+    }
+
+    .timeline-item:last-child {
+      padding-bottom: 0;
+    }
+
+    .timeline-dot {
+      position: absolute;
+      left: 3px;
+      top: 0.28rem;
+      width: 14px;
+      height: 14px;
+      border-radius: 999px;
+      border: 2px solid rgba(15, 23, 42, 0.95);
+      background: radial-gradient(circle, #38bdf8, #1d4ed8);
+      box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.12);
+    }
+
+    .timeline-title {
+      font-size: 0.95rem;
+      font-weight: 500;
+      margin-bottom: 0.1rem;
+    }
+
+    .timeline-meta {
+      font-size: 0.78rem;
+      color: var(--text-soft);
+      margin-bottom: 0.25rem;
+    }
+
+    .timeline-text {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    /* Participación */
+    .cols-2 {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: 1.6rem;
+    }
+
+    .tag-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.6rem;
+      font-size: 0.78rem;
+    }
+
+    .tag {
+      padding: 0.2rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.55);
+      background: rgba(15, 23, 42, 0.96);
+      color: var(--text-soft);
+    }
+
+    .tag.strong {
+      border-color: rgba(56, 189, 248, 0.7);
+      color: #e0f2fe;
+    }
+
+    .standards-list {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin: 0.5rem 0 0;
+      padding-left: 1.1rem;
+    }
+
+    .standards-list li {
+      margin-bottom: 0.16rem;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid rgba(148, 163, 184, 0.5);
+      padding: 1.4rem 0 1.8rem;
+      font-size: 0.78rem;
+      color: var(--text-soft);
+      background: radial-gradient(circle at top, rgba(15, 23, 42, 0.9), #020617);
+    }
+
+    .footer-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-right {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+    }
+
+    .footer-pill {
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      background: rgba(15, 23, 42, 0.9);
+    }
+
+    /* Reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 280ms ease-out, transform 280ms ease-out;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .hero-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .hero {
+        padding-top: 3.4rem;
+      }
+      .metrics-grid,
+      .objectives-grid,
+      .cols-2 {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 720px) {
+      .top-nav-inner {
+        padding-inline: 1rem;
+      }
+      .nav-links {
+        justify-content: flex-end;
+      }
+      .hero-title {
+        font-size: 2.1rem;
+      }
+      .timeline::before {
+        left: 7px;
+      }
+      .timeline-item {
+        padding-left: 2.1rem;
+      }
+      .timeline-dot {
+        left: 0;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .nav-links {
+        display: none;
+      }
+      .hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .hero-meta {
+        flex-direction: column;
+      }
+      .viz-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .hero {
+        padding-top: 3rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- NAV -->
+  <header class="top-nav">
+    <div class="top-nav-inner container">
+      <a href="#inicio" class="brand">
+        <div class="brand-mark">
+          <div class="brand-mark-inner">SN</div>
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">Naucalpan Seguro</span>
+          <span class="brand-sub">Proyecto comunitario · Módulo 23</span>
+        </div>
+      </a>
+      <nav class="nav-links" aria-label="Principal">
+        <a href="#objetivos">Objetivos</a>
+        <a href="#metas">Metas</a>
+        <a href="#plan">Plan</a>
+        <a href="#cronograma">Cronograma</a>
+        <a href="#participacion">Participación</a>
+        <a href="#control" class="primary-link">Control</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section id="inicio" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-left reveal">
+          <div class="hero-eyebrow">
+            <span class="pulse-dot"></span>
+            <span>Seguridad y convivencia para Naucalpan</span>
+          </div>
+          <h1 class="hero-title">
+            Estrategias para mejorar la
+            <span class="highlight">seguridad en Naucalpan</span>
+          </h1>
+          <p class="hero-subtitle">
+            Proyecto comunitario que busca reducir la inseguridad y la violencia
+            que afectan a estudiantes, trabajadores y familias de Naucalpan de
+            Juárez, Edo. Mex., mediante vigilancia vecinal, mejor alumbrado
+            público y participación ciudadana.
+          </p>
+          <div class="hero-badges">
+            <div class="hero-badge">Naucalpan, Estado de México</div>
+            <div class="hero-badge">Enfoque: prevención y organización vecinal</div>
+            <div class="hero-badge">Ámbito: colonias, escuelas y espacios públicos</div>
+          </div>
+          <div class="hero-actions">
+            <a href="#plan" class="btn btn-primary">
+              <span class="btn-icon">▶</span>
+              <span>Ver plan de acción</span>
+            </a>
+            <a href="#metas" class="btn btn-ghost">
+              <span>Indicadores y metas</span>
+            </a>
+          </div>
+          <div class="hero-meta">
+            <div class="hero-meta-item">
+              <span class="hero-meta-label">Periodo piloto</span>
+              <span class="hero-meta-value">Octubre – Diciembre 2025</span>
+            </div>
+            <div class="hero-meta-item">
+              <span class="hero-meta-label">Componentes</span>
+              <span class="hero-meta-value">Escuelas · Espacios públicos · Comités vecinales</span>
+            </div>
+            <div class="hero-meta-item">
+              <span class="hero-meta-label">Responsable</span>
+              <span class="hero-meta-value">José Alberto Juanico Rodríguez</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal">
+          <div class="viz-card" aria-hidden="true">
+            <div class="viz-header">
+              <div>
+                <div class="viz-title">Tablero de impacto del proyecto</div>
+                <div style="font-size:0.72rem;color:var(--text-soft);">
+                  Talleres · Jornadas · Organización vecinal
+                </div>
+              </div>
+              <div class="viz-pills">
+                <span class="pill pill-strong">2025</span>
+                <span class="pill">Naucalpan</span>
+                <span class="pill">Comunidad</span>
+              </div>
+            </div>
+
+            <div class="viz-grid">
+              <div class="mini-chart">
+                <div class="chart-bars">
+                  <div class="bar" style="height:40%;"></div>
+                  <div class="bar" style="height:65%;"></div>
+                  <div class="bar" style="height:90%;"></div>
+                  <div class="bar" style="height:75%;"></div>
+                </div>
+                <div class="chart-labels">
+                  <span>Talleres</span>
+                  <span>Espacios</span>
+                  <span>Comités</span>
+                  <span>Satisfacción</span>
+                </div>
+                <div class="mini-metrics">
+                  <div class="mini-metric">
+                    <div class="mini-metric-label">Escuelas</div>
+                    <div class="mini-metric-value">
+                      <strong>3</strong> instituciones
+                    </div>
+                  </div>
+                  <div class="mini-metric">
+                    <div class="mini-metric-label">Espacios públicos</div>
+                    <div class="mini-metric-value">
+                      <strong>2+</strong> colonias intervenidas
+                    </div>
+                  </div>
+                  <div class="mini-metric">
+                    <div class="mini-metric-label">Comités vecinales</div>
+                    <div class="mini-metric-value">
+                      <strong>5</strong> comités meta
+                    </div>
+                  </div>
+                  <div class="mini-metric">
+                    <div class="mini-metric-label">Participantes</div>
+                    <div class="mini-metric-value">
+                      <strong>100+</strong> vecinos por jornada
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="viz-right">
+                <div class="status-card">
+                  <div class="status-header">
+                    <div class="status-title">Escenario ideal</div>
+                    <span class="status-tag">En ruta óptima</span>
+                  </div>
+                  <div class="status-body">
+                    <ul>
+                      <li>Fases en tiempo</li>
+                      <li>Alta participación vecinal</li>
+                      <li>Comités vecinales activos</li>
+                    </ul>
+                    <div class="status-badge-col">
+                      <span class="status-badge">Comunicación constante</span>
+                      <span class="status-badge">Reconocimiento a voluntarios</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="status-card">
+                  <div class="status-header">
+                    <div class="status-title">Escenario crítico</div>
+                    <span class="status-tag bad">Riesgo de retraso</span>
+                  </div>
+                  <div class="status-body">
+                    <ul>
+                      <li>Baja asistencia a talleres</li>
+                      <li>Falta de recursos o coordinación</li>
+                    </ul>
+                    <div class="status-badge-col">
+                      <span class="status-badge">Reagendar actividades</span>
+                      <span class="status-badge">Refuerzo de difusión</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div> <!-- viz-grid -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- OBJETIVOS -->
+    <section id="objetivos">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-kicker">Marco del proyecto</div>
+          <h2 class="section-title">Objetivo general y objetivos específicos</h2>
+          <p class="section-subtitle">
+            El proyecto articula educación en prevención, recuperación de espacios públicos
+            y organización vecinal para mejorar la seguridad y la confianza en la comunidad.
+          </p>
+        </div>
+
+        <div class="objectives-grid">
+          <article class="card reveal">
+            <h3 class="card-title">Objetivo general</h3>
+            <p class="objective-main">
+              Mejorar la seguridad y confianza de la comunidad de Naucalpan mediante acciones
+              de vigilancia, alumbrado público y participación vecinal, con el fin de reducir
+              la inseguridad y la violencia que afectan a estudiantes, trabajadores y familias.
+            </p>
+            <p class="objective-tagline">
+              El proyecto se apoya en vecinos, comités vecinales, autoridades municipales
+              y escuelas locales para coordinar las acciones en el territorio.
+            </p>
+          </article>
+
+          <div class="objectives-list reveal">
+            <article class="objective-item">
+              <div class="objective-label">Objetivo específico 01</div>
+              <div class="objective-heading">Educación en prevención</div>
+              <ul>
+                <li>Fortalecer la educación en prevención en escuelas de Naucalpan.</li>
+                <li>Talleres y pláticas sobre seguridad, autocuidado y denuncia ciudadana.</li>
+                <li>Dirigidos a estudiantes, maestros y padres de familia.</li>
+              </ul>
+            </article>
+            <article class="objective-item">
+              <div class="objective-label">Objetivo específico 02</div>
+              <div class="objective-heading">Recuperación de espacios públicos</div>
+              <ul>
+                <li>Intervenir al menos dos colonias en ocho meses.</li>
+                <li>Jornadas de limpieza, pintura y mantenimiento en parques y calles.</li>
+                <li>Actividades culturales y deportivas que fortalezcan la convivencia.</li>
+              </ul>
+            </article>
+            <article class="objective-item">
+              <div class="objective-label">Objetivo específico 03</div>
+              <div class="objective-heading">Organización comunitaria</div>
+              <ul>
+                <li>Crear comités vecinales en cinco colonias.</li>
+                <li>Chats de comunicación y rondines coordinados con autoridades.</li>
+                <li>Evaluación trimestral de reportes de inseguridad.</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- METAS Y MÉTRICAS -->
+    <section id="metas">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-kicker">Indicadores</div>
+          <h2 class="section-title">Metas e indicadores clave del proyecto</h2>
+          <p class="section-subtitle">
+            Se definen metas cuantificables por eje de trabajo para monitorear el avance:
+            talleres de prevención, jornadas comunitarias, comités vecinales y uso del presupuesto.
+          </p>
+        </div>
+
+        <div class="metrics-grid">
+          <div class="metric-cards reveal">
+            <article class="metric-card">
+              <div class="metric-label">Talleres de prevención</div>
+              <div class="metric-number" data-target="3">0</div>
+              <div class="metric-unit">talleres trimestrales</div>
+              <p class="metric-extra">
+                Al menos 3 escuelas involucradas,<br />
+                15 docentes y 100 estudiantes por institución.
+              </p>
+            </article>
+
+            <article class="metric-card">
+              <div class="metric-label">Jornadas comunitarias</div>
+              <div class="metric-number" data-target="2">0</div>
+              <div class="metric-unit">jornadas mensuales</div>
+              <p class="metric-extra">
+                Actividades de limpieza y recuperación en parques y calles
+                con la participación de <strong>50 vecinos o más por evento</strong>.
+              </p>
+            </article>
+
+            <article class="metric-card">
+              <div class="metric-label">Organización vecinal</div>
+              <div class="metric-number" data-target="5">0</div>
+              <div class="metric-unit">comités vecinales meta</div>
+              <p class="metric-extra">
+                Cada comité contará con un chat de comunicación y coordinará rondines con
+                autoridades para dar seguimiento a reportes de inseguridad.
+              </p>
+            </article>
+
+            <article class="metric-card">
+              <div class="metric-label">Cobertura comunitaria</div>
+              <div class="metric-number" data-target="2">0</div>
+              <div class="metric-unit">colonias intervenidas mínimo</div>
+              <p class="metric-extra">
+                Espacios públicos recuperados, actividades culturales y deportivas continuas
+                durante al menos seis meses.
+              </p>
+            </article>
+          </div>
+
+          <aside class="budget-card reveal">
+            <div class="budget-header">
+              <div>
+                <div class="budget-title">Presupuesto estimado del proyecto</div>
+                <div class="budget-note">
+                  Distribuido por fases: diagnóstico, talleres, recuperación de espacios,
+                  organización vecinal y evaluación.
+                </div>
+              </div>
+              <span class="budget-tag">Estimación global</span>
+            </div>
+
+            <div class="budget-total">
+              <span class="metric-number" data-target="8500">0</span> MXN
+            </div>
+            <p class="budget-note">
+              Considera transporte, materiales para talleres, insumos para jornadas de
+              limpieza, impresión de carteles y logística de evaluación.
+            </p>
+
+            <div class="budget-breakdown">
+              <div class="budget-item-label">Diagnóstico de la problemática</div>
+              <div class="budget-item-value">$600</div>
+
+              <div class="budget-item-label">Talleres de prevención en escuelas</div>
+              <div class="budget-item-value">$1,800</div>
+
+              <div class="budget-item-label">Recuperación de espacios públicos</div>
+              <div class="budget-item-value">$4,500</div>
+
+              <div class="budget-item-label">Promoción de organización vecinal</div>
+              <div class="budget-item-value">$900</div>
+
+              <div class="budget-item-label">Seguimiento y evaluación</div>
+              <div class="budget-item-value">$700</div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- PLAN DE ACCIÓN -->
+    <section id="plan">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-kicker">Plan operativo</div>
+          <h2 class="section-title">Plan de acción por fases</h2>
+          <p class="section-subtitle">
+            El proyecto se estructura en tres grandes ejes: prevención en escuelas,
+            recuperación de espacios públicos y organización de la comunidad.
+          </p>
+        </div>
+
+        <div class="plan-grid">
+          <article class="phase-card reveal">
+            <div class="phase-header-row">
+              <div>
+                <div class="phase-label">Eje 1</div>
+                <div class="phase-title">Talleres de prevención</div>
+              </div>
+              <div class="phase-chip">
+                <span class="phase-chip-dot"></span>
+                <span>Escuelas</span>
+              </div>
+            </div>
+            <div class="phase-timeline">Coordinación y ejecución en escuelas seleccionadas.</div>
+            <ul class="phase-list">
+              <li>Diagnóstico de necesidades en cada escuela.</li>
+              <li>Diseño de talleres sobre seguridad, autocuidado y denuncia.</li>
+              <li>Aplicación de pláticas a estudiantes, docentes y familias.</li>
+              <li>Encuestas de percepción para medir impacto.</li>
+            </ul>
+          </article>
+
+          <article class="phase-card reveal">
+            <div class="phase-header-row">
+              <div>
+                <div class="phase-label">Eje 2</div>
+                <div class="phase-title">Recuperación de espacios públicos</div>
+              </div>
+              <div class="phase-chip">
+                <span class="phase-chip-dot" style="background:var(--accent);"></span>
+                <span>Colonias</span>
+              </div>
+            </div>
+            <div class="phase-timeline">Intervención de parques, calles y áreas comunes.</div>
+            <ul class="phase-list">
+              <li>Identificación de parques y zonas con alta percepción de riesgo.</li>
+              <li>Organización de jornadas de limpieza, pintura y reparación de juegos.</li>
+              <li>Registro fotográfico del antes y después.</li>
+              <li>Actividades deportivas y culturales para reactivar el espacio.</li>
+            </ul>
+          </article>
+
+          <article class="phase-card reveal">
+            <div class="phase-header-row">
+              <div>
+                <div class="phase-label">Eje 3</div>
+                <div class="phase-title">Organización comunitaria</div>
+              </div>
+              <div class="phase-chip">
+                <span class="phase-chip-dot" style="background:var(--danger);"></span>
+                <span>Vecinos</span>
+              </div>
+            </div>
+            <div class="phase-timeline">Consolidación de comités vecinales y seguimiento.</div>
+            <ul class="phase-list">
+              <li>Convocatoria abierta para integrar comités vecinales.</li>
+              <li>Creación de grupos de comunicación (WhatsApp / Facebook).</li>
+              <li>Coordinación de rondines con autoridades municipales.</li>
+              <li>Evaluaciones periódicas de avances y propuestas de mejora.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CRONOGRAMA / GANTT -->
+    <section id="cronograma">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-kicker">Cronograma</div>
+          <h2 class="section-title">Línea de tiempo del proyecto</h2>
+          <p class="section-subtitle">
+            El calendario sigue una secuencia clara: diagnóstico, desarrollo de acciones en campo
+            y concreción de resultados mediante organización vecinal y evaluación.
+          </p>
+        </div>
+
+        <ul class="timeline">
+          <li class="timeline-item reveal">
+            <div class="timeline-dot"></div>
+            <div class="timeline-title">Diagnóstico de la problemática</div>
+            <div class="timeline-meta">27/10/2025 – 02/11/2025 · 7 días</div>
+            <div class="timeline-text">
+              Identificación de colonias con mayor inseguridad, aplicación de encuestas
+              a vecinos, reuniones con autoridades locales y revisión de estadísticas
+              en línea sobre seguridad.
+            </div>
+          </li>
+
+          <li class="timeline-item reveal">
+            <div class="timeline-dot"></div>
+            <div class="timeline-title">Organización de talleres de prevención</div>
+            <div class="timeline-meta">03/11/2025 – 16/11/2025 · 14 días</div>
+            <div class="timeline-text">
+              Coordinación con escuelas para fechas y horarios, diseño de materiales
+              informativos y realización de talleres, además de recoger comentarios de
+              los asistentes.
+            </div>
+          </li>
+
+          <li class="timeline-item reveal">
+            <div class="timeline-dot"></div>
+            <div class="timeline-title">Recuperación de espacios públicos</div>
+            <div class="timeline-meta">17/11/2025 – 07/12/2025 · 21 días</div>
+            <div class="timeline-text">
+              Selección de parques y áreas a intervenir, organización de cuadrillas de
+              limpieza y pintura, compra de insumos y documentación visual del proceso.
+            </div>
+          </li>
+
+          <li class="timeline-item reveal">
+            <div class="timeline-dot"></div>
+            <div class="timeline-title">Promoción de la organización vecinal</div>
+            <div class="timeline-meta">08/12/2025 – 21/12/2025 · 14 días</div>
+            <div class="timeline-text">
+              Formación de comités vecinales, creación de grupos de comunicación,
+              elaboración de carteles informativos y coordinación de las primeras juntas
+              de vecinos con autoridades.
+            </div>
+          </li>
+
+          <li class="timeline-item reveal">
+            <div class="timeline-dot"></div>
+            <div class="timeline-title">Seguimiento y evaluación</div>
+            <div class="timeline-meta">22/12/2025 – 28/12/2025 · 7 días</div>
+            <div class="timeline-text">
+              Aplicación de encuestas de satisfacción, análisis de resultados, presentación
+              de conclusiones a la comunidad y definición de acciones de mejora para
+              futuras intervenciones.
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- PARTICIPACIÓN -->
+    <section id="participacion">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-kicker">Participación y colaboración</div>
+          <h2 class="section-title">Actores clave y tecnologías de apoyo</h2>
+          <p class="section-subtitle">
+            El proyecto depende de la colaboración entre escuelas, familias, vecinos y
+            autoridades, apoyados por herramientas digitales para coordinar y difundir
+            las acciones.
+          </p>
+        </div>
+
+        <div class="cols-2">
+          <article class="card reveal">
+            <h3 class="card-title">Mapa de actores y tareas</h3>
+            <p style="font-size:0.88rem;color:var(--text-main);margin-bottom:0.5rem;">
+              Cada grupo de colaboradores tiene un rol definido dentro del proyecto:
+            </p>
+            <ul style="font-size:0.85rem;color:var(--text-muted);margin:0 0 0.6rem;padding-left:1.1rem;">
+              <li><strong>Docentes:</strong> apoyo en talleres educativos y difusión en escuelas.</li>
+              <li><strong>Padres de familia:</strong> promoción de la participación escolar y comunitaria.</li>
+              <li><strong>Vecinos y jóvenes voluntarios:</strong> trabajo en jornadas de limpieza, pintura y vigilancia.</li>
+              <li><strong>Autoridades locales:</strong> coordinación de seguridad, rondines y apoyo logístico.</li>
+            </ul>
+            <p style="font-size:0.85rem;color:var(--text-soft);margin:0;">
+              La división del trabajo permite que cada persona se enfoque en tareas específicas,
+              haciendo que el proyecto avance con mayor orden y eficiencia.
+            </p>
+
+            <div class="tag-cloud">
+              <span class="tag strong">Escuelas</span>
+              <span class="tag">Padres</span>
+              <span class="tag">Vecinos</span>
+              <span class="tag">Jóvenes voluntarios</span>
+              <span class="tag">Autoridades municipales</span>
+            </div>
+          </article>
+
+          <article class="card reveal">
+            <h3 class="card-title">Tecnologías para organizar y medir</h3>
+            <p style="font-size:0.86rem;color:var(--text-main);margin-bottom:0.5rem;">
+              Para convocar colaboradores, coordinar actividades y registrar avances se
+              emplean herramientas digitales de uso cotidiano:
+            </p>
+            <ul style="font-size:0.84rem;color:var(--text-muted);margin:0 0 0.4rem;padding-left:1.1rem;">
+              <li><strong>Redes sociales:</strong> Facebook y WhatsApp para difusión y grupos vecinales.</li>
+              <li><strong>Formularios en línea:</strong> Google Forms para registro de interesados y encuestas.</li>
+              <li><strong>Herramientas ofimáticas:</strong> hojas de cálculo, procesadores de texto y presentaciones.</li>
+              <li><strong>Plataformas gráficas:</strong> Canva y PowerPoint para materiales visuales.</li>
+            </ul>
+            <p style="font-size:0.82rem;color:var(--text-soft);margin:0.3rem 0 0;">
+              Estas tecnologías permiten planear, documentar y comunicar cada fase del proyecto
+              de forma sencilla y accesible para la comunidad.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTROL Y ESTÁNDARES -->
+    <section id="control">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-kicker">Control y mejora continua</div>
+          <h2 class="section-title">Escenarios y estándares de seguimiento</h2>
+          <p class="section-subtitle">
+            Se plantean escenarios de mejor y peor caso para anticipar riesgos y se
+            definen estándares de calidad, cantidad y tiempo que permitan medir
+            resultados y tomar decisiones.
+          </p>
+        </div>
+
+        <div class="cols-2">
+          <article class="card reveal">
+            <h3 class="card-title">Escenarios de desarrollo</h3>
+            <p style="font-size:0.86rem;color:var(--text-main);margin-bottom:0.4rem;">
+              <strong>Escenario ideal:</strong> todas las fases se cumplen en tiempo,
+              la participación es alta y se logran los talleres, jornadas de limpieza
+              y comités vecinales planeados.
+            </p>
+            <ul style="font-size:0.83rem;color:var(--text-muted);margin:0 0 0.8rem;padding-left:1.1rem;">
+              <li>Comunicación clara entre vecinos, escuelas y autoridades.</li>
+              <li>Cumplimiento del cronograma y del presupuesto asignado.</li>
+              <li>Reconocimiento al esfuerzo de voluntarios para mantener la motivación.</li>
+            </ul>
+
+            <p style="font-size:0.86rem;color:var(--text-main);margin-bottom:0.4rem;">
+              <strong>Escenario crítico:</strong> baja participación, cancelación de
+              talleres y dificultad para formar comités.
+            </p>
+            <ul style="font-size:0.83rem;color:var(--text-muted);margin:0;padding-left:1.1rem;">
+              <li>Reagendar actividades y redistribuir tareas.</li>
+              <li>Buscar apoyo adicional en autoridades y líderes comunitarios.</li>
+              <li>Reuniones de retroalimentación para ajustar el plan de trabajo.</li>
+            </ul>
+          </article>
+
+          <article class="card reveal">
+            <h3 class="card-title">Estándares para medir resultados</h3>
+            <p style="font-size:0.84rem;color:var(--text-soft);margin-bottom:0.4rem;">
+              Los estándares se enfocan en tres dimensiones: <strong>tiempo</strong>,
+              <strong>cantidad</strong> y <strong>calidad</strong>.
+            </p>
+            <ul class="standards-list">
+              <li>Cumplir con las fechas establecidas en el cronograma.</li>
+              <li>Número de talleres realizados vs. número planeado.</li>
+              <li>Porcentaje de participación de vecinos y alumnos.</li>
+              <li>Cantidad de comités vecinales efectivamente formados.</li>
+              <li>Nivel de asistencia a cada actividad convocada.</li>
+              <li>Disponibilidad oportuna de materiales y herramientas.</li>
+              <li>Cumplimiento de las tareas asignadas a tiempo.</li>
+              <li>Calidad de la comunicación entre equipo y autoridades.</li>
+              <li>Nivel de satisfacción de participantes según encuestas.</li>
+              <li>Mejoras visibles en los espacios públicos intervenidos.</li>
+            </ul>
+            <p style="font-size:0.8rem;color:var(--text-soft);margin-top:0.5rem;">
+              Con estos indicadores se puede saber si el proyecto avanza como se
+              planificó y si las acciones de mejora están funcionando.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-row">
+      <div>
+        Proyecto: <strong>Estrategias para mejorar la seguridad en Naucalpan</strong><br />
+        Autor: José Alberto Juanico Rodríguez · Grupo G40-95
+      </div>
+      <div class="footer-right">
+        <span class="footer-pill">Módulo 23 · Administración de proyectos</span>
+        <span class="footer-pill">Localidad: Naucalpan, Edo. Mex.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Smooth scroll for internal links
+    document.querySelectorAll('a[href^="#"]').forEach(function (link) {
+      link.addEventListener("click", function (e) {
+        const targetId = this.getAttribute("href").substring(1);
+        const target = document.getElementById(targetId);
+        if (!target) return;
+        e.preventDefault();
+        const y = target.getBoundingClientRect().top + window.scrollY - 72;
+        window.scrollTo({ top: y, behavior: "smooth" });
+      });
+    });
+
+    // Reveal on scroll + counters
+    (function () {
+      const revealEls = document.querySelectorAll(".reveal");
+      const counterEls = document.querySelectorAll(".metric-number[data-target]");
+
+      function animateCounter(el) {
+        if (el.dataset.animated === "true") return;
+        el.dataset.animated = "true";
+        const target = parseInt(el.dataset.target, 10);
+        if (isNaN(target)) return;
+        const duration = 1300;
+        const startTime = performance.now();
+
+        function frame(now) {
+          const progress = Math.min((now - startTime) / duration, 1);
+          const value = Math.floor(progress * target);
+          el.textContent = value.toLocaleString("es-MX");
+          if (progress < 1) {
+            requestAnimationFrame(frame);
+          }
+        }
+        requestAnimationFrame(frame);
+      }
+
+      const observer = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+              entry.target.querySelectorAll &&
+                entry.target
+                  .querySelectorAll(".metric-number[data-target]")
+                  .forEach(animateCounter);
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.15 }
+      );
+
+      revealEls.forEach(function (el) {
+        observer.observe(el);
+      });
+
+      // Also animate standalone counters if they appear without a .reveal parent
+      counterEls.forEach(function (el) {
+        const alreadyWrapped =
+          el.closest(".reveal") !== null || el.dataset.animated === "true";
+        if (!alreadyWrapped) {
+          animateCounter(el);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
